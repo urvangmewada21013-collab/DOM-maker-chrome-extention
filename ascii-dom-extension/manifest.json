@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "ASCII DOM Tree Copier",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_title": "Click an element to copy ASCII DOM tree" },
+  "background": { "service_worker": "background.js" }
+}
