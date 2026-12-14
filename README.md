@@ -1,3 +1,5 @@
+DOWNLOAD ONLY THE FOLDER I UPLOADED, NOT THE README.MD OR THE LICENSE
+
 Okay, so i might not be good at explaining but heres how to use my chrome extention
 
 first, You can download my folder for free (i dont have $5 lol).
