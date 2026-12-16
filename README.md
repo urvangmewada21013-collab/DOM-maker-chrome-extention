@@ -17,3 +17,6 @@ Now that its uploaded to chrome, You need to learn to use it
 1) Type the element tag name, id, or class (If you want the entire DOM, type body)
 2) select what you want to copy out of the options (ID (#id), Classes(.class), Text Content, inline css, internal css, external css)
 3) Hurray, its in your clipboard
+
+LATEST NOTES!!! 
+Made it mobile friendly weeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
