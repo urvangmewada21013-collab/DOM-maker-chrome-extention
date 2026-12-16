@@ -117,36 +117,48 @@
     return { lines: [padLabel, pipe1, branch.join("").trimEnd(), pipe2.join("").trimEnd(), ...merged], width, center };
   };
 
-  // Build Floating UI Panel
+  // Mobile-Responsive Floating UI Panel
   const panel = document.createElement("div");
   panel.id = "ascii-dom-panel";
   Object.assign(panel.style, {
-    position: "fixed", top: "20px", right: "20px", width: "310px",
-    background: "#1e1e24", color: "#f4f4f6", padding: "16px",
-    borderRadius: "10px", boxShadow: "0 10px 30px rgba(0,0,0,0.45)",
-    zIndex: "2147483647", fontFamily: "system-ui, sans-serif", fontSize: "13px"
+    position: "fixed",
+    top: "12px",
+    right: "4vw",
+    width: "min(320px, 92vw)",
+    maxHeight: "85vh",
+    overflowY: "auto",
+    boxSizing: "border-box",
+    background: "#1e1e24",
+    color: "#f4f4f6",
+    padding: "16px",
+    borderRadius: "12px",
+    boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
+    zIndex: "2147483647",
+    fontFamily: "system-ui, sans-serif",
+    fontSize: "14px",
+    touchAction: "manipulation"
   });
 
   panel.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <strong style="font-size:14px;">ASCII DOM Diagram</strong>
-      <button id="ascii-close" style="background:none; border:none; color:#aaa; font-size:16px; cursor:pointer;">✕</button>
+      <strong style="font-size:15px;">ASCII DOM Diagram</strong>
+      <button id="ascii-close" style="background:none; border:none; color:#aaa; font-size:20px; padding:4px 8px; cursor:pointer; line-height:1;">✕</button>
     </div>
     <input id="ascii-selector" type="text" placeholder="e.g. #settingsModal or .card"
-      style="width:100%; box-sizing:border-box; padding:8px; border-radius:6px; border:1px solid #444; background:#121216; color:#fff; margin-bottom:12px; font-family:monospace;" />
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
-      <label><input type="checkbox" id="opt-id" checked> ID (#id)</label>
-      <label><input type="checkbox" id="opt-classes" checked> Classes (.class)</label>
-      <label><input type="checkbox" id="opt-content" checked> Text Content</label>
-      <label><input type="checkbox" id="opt-attrs" checked> Attributes</label>
-      <label><input type="checkbox" id="opt-inline"> Inline CSS</label>
-      <label><input type="checkbox" id="opt-internal"> Internal CSS</label>
-      <label style="grid-column:span 2;"><input type="checkbox" id="opt-external"> External CSS</label>
+      style="width:100%; box-sizing:border-box; padding:10px; border-radius:8px; border:1px solid #444; background:#121216; color:#fff; margin-bottom:14px; font-family:monospace; font-size:16px;" />
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;">
+      <label style="display:flex; align-items:center; gap:6px; min-height:28px;"><input type="checkbox" id="opt-id" checked style="width:16px; height:16px;"> ID (#id)</label>
+      <label style="display:flex; align-items:center; gap:6px; min-height:28px;"><input type="checkbox" id="opt-classes" checked style="width:16px; height:16px;"> Classes</label>
+      <label style="display:flex; align-items:center; gap:6px; min-height:28px;"><input type="checkbox" id="opt-content" checked style="width:16px; height:16px;"> Text</label>
+      <label style="display:flex; align-items:center; gap:6px; min-height:28px;"><input type="checkbox" id="opt-attrs" checked style="width:16px; height:16px;"> Attributes</label>
+      <label style="display:flex; align-items:center; gap:6px; min-height:28px;"><input type="checkbox" id="opt-inline" style="width:16px; height:16px;"> Inline CSS</label>
+      <label style="display:flex; align-items:center; gap:6px; min-height:28px;"><input type="checkbox" id="opt-internal" style="width:16px; height:16px;"> Internal CSS</label>
+      <label style="grid-column:span 2; display:flex; align-items:center; gap:6px; min-height:28px;"><input type="checkbox" id="opt-external" style="width:16px; height:16px;"> External CSS</label>
     </div>
-    <button id="ascii-copy-btn" style="width:100%; padding:9px; background:#2563eb; color:#fff; border:none; border-radius:6px; font-weight:600; cursor:pointer;">
+    <button id="ascii-copy-btn" style="width:100%; padding:12px; background:#2563eb; color:#fff; border:none; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer;">
       Copy ASCII Diagram
     </button>
-    <div id="ascii-status" style="margin-top:8px; font-size:12px; color:#4ade80; text-align:center;"></div>
+    <div id="ascii-status" style="margin-top:10px; font-size:13px; color:#4ade80; text-align:center;"></div>
   `;
 
   document.body.appendChild(panel);
@@ -189,8 +201,13 @@
     };
 
     const ascii = "/*\n" + buildTree(target, opts).lines.join("\n") + "\n*/";
-    await navigator.clipboard.writeText(ascii);
-    status.style.color = "#4ade80";
-    status.textContent = "Copied to clipboard!";
+    try {
+      await navigator.clipboard.writeText(ascii);
+      status.style.color = "#4ade80";
+      status.textContent = "Copied to clipboard!";
+    } catch {
+      status.style.color = "#f87171";
+      status.textContent = "Clipboard blocked. Try tapping again.";
+    }
   };
 })();
